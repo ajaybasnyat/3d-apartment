@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "name": "Studio S1",
+  "units": "ft",
+  "ceilingHeight": 9,
+  "mirror": true,
+  "defaults": {
+    "wallThickness": 0.375,
+    "doorHeight": 6.67,
+    "wallMaterial": "warm-white",
+    "floorMaterial": "oak-lvp",
+    "ceilingMaterial": "ceiling-white",
+    "trimMaterial": "trim-white",
+    "doorMaterial": "door",
+    "windowFrameMaterial": "window-frame",
+    "hardwareMaterial": "hardware-black"
+  },
+  "source": {
+    "floorPlanImage": "floorplan.png",
+    "imageSizePx": [1065, 838],
+    "pixelsPerUnit": 17.3,
+    "originPx": [362, 237]
+  },
+  "footprint": [
+    [0, 0],
+    [19, 0],
+    [19, 30.1],
+    [0, 30.1]
+  ],
+  "walls": [
+    {
+      "id": "ext-n",
+      "start": [0, 0],
+      "end": [19, 0],
+      "thickness": 0.5
+    },
+    {
+      "id": "ext-e",
+      "start": [19, 0],
+      "end": [19, 30.1],
+      "thickness": 0.5
+    },
+    {
+      "id": "ext-s",
+      "start": [0, 30.1],
+      "end": [19, 30.1],
+      "thickness": 0.5
+    },
+    {
+      "id": "ext-w",
+      "start": [0, 0],
+      "end": [0, 30.1],
+      "thickness": 0.75
+    },
+    {
+      "id": "bed-n",
+      "start": [6.95, 11.55],
+      "end": [19, 11.55]
+    },
+    {
+      "id": "bed-w",
+      "start": [6.95, 11.55],
+      "end": [6.95, 22.15]
+    },
+    {
+      "id": "bed-sw",
+      "start": [6.95, 22.15],
+      "end": [8.2, 22.15]
+    },
+    {
+      "id": "closet-n",
+      "start": [11.15, 22.15],
+      "end": [19, 22.15]
+    },
+    {
+      "id": "closet-w",
+      "start": [11.15, 22.15],
+      "end": [11.15, 24.45]
+    },
+    {
+      "id": "closet-s",
+      "start": [11.15, 24.45],
+      "end": [19, 24.45]
+    },
+    {
+      "id": "nook-w",
+      "start": [8.2, 22.15],
+      "end": [8.2, 24.45]
+    },
+    {
+      "id": "nook-mid",
+      "start": [8.2, 23.25],
+      "end": [11.15, 23.25]
+    },
+    {
+      "id": "bath-w",
+      "start": [8.2, 24.45],
+      "end": [8.2, 30.1]
+    },
+    {
+      "id": "wd-n",
+      "start": [0, 17.1],
+      "end": [3.45, 17.1]
+    },
+    {
+      "id": "wd-e",
+      "start": [3.45, 17.1],
+      "end": [3.45, 21.1]
+    },
+    {
+      "id": "wd-s",
+      "start": [0, 21.1],
+      "end": [3.45, 21.1]
+    },
+    {
+      "id": "ac-e",
+      "start": [3.45, 21.1],
+      "end": [3.45, 25.05]
+    },
+    {
+      "id": "ac-s",
+      "start": [0, 25.05],
+      "end": [3.45, 25.05]
+    },
+    {
+      "id": "coat-e",
+      "start": [2.45, 25.05],
+      "end": [2.45, 30.1]
+    }
+  ],
+  "openings": [
+    {
+      "id": "living-window",
+      "type": "window",
+      "wallId": "ext-n",
+      "offset": 3,
+      "width": 5.8,
+      "sillHeight": 3.25,
+      "height": 4.25
+    },
+    {
+      "id": "balcony-slider",
+      "type": "slidingDoor",
+      "wallId": "ext-n",
+      "offset": 12.3,
+      "width": 5.8,
+      "height": 7.5,
+      "railing": true
+    },
+    {
+      "id": "entry-door",
+      "type": "door",
+      "wallId": "ext-s",
+      "offset": 3.2,
+      "width": 3,
+      "hinge": "start",
+      "opensToward": "-y",
+      "state": "closed"
+    },
+    {
+      "id": "bedroom-door",
+      "type": "door",
+      "wallId": "bed-w",
+      "offset": 7.1,
+      "width": 2.7,
+      "hinge": "end",
+      "opensToward": "+x"
+    },
+    {
+      "id": "closet-doors",
+      "type": "opening",
+      "wallId": "closet-n",
+      "offset": 0.85,
+      "width": 5.8,
+      "height": 7
+    },
+    {
+      "id": "bath-door",
+      "type": "door",
+      "wallId": "bath-w",
+      "offset": 0.7,
+      "width": 2.65,
+      "hinge": "start",
+      "opensToward": "+x"
+    },
+    {
+      "id": "laundry-door",
+      "type": "door",
+      "wallId": "wd-e",
+      "offset": 0.6,
+      "width": 2.7,
+      "hinge": "start",
+      "opensToward": "+x",
+      "state": "closed"
+    },
+    {
+      "id": "coat-closet-door",
+      "type": "door",
+      "wallId": "coat-e",
+      "offset": 1.3,
+      "width": 2.75,
+      "hinge": "end",
+      "opensToward": "+x",
+      "state": "closed"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "base-a",
+      "kind": "base-cabinets",
+      "rect": [0.375, 0.25, 2.95, 8.3],
+      "z": [0, 3],
+      "front": "+x",
+      "material": "cabinet-wood",
+      "segments": [
+        {
+          "width": 1.5,
+          "type": "drawers"
+        },
+        {
+          "width": 2,
+          "type": "dishwasher"
+        },
+        {
+          "width": 3,
+          "type": "sink"
+        },
+        {
+          "width": 1.55,
+          "type": "door-drawer"
+        }
+      ]
+    },
+    {
+      "id": "range",
+      "kind": "range",
+      "rect": [0.375, 8.3, 2.95, 10.7],
+      "z": [0, 3],
+      "front": "+x",
+      "material": "steel"
+    },
+    {
+      "id": "base-b",
+      "kind": "base-cabinets",
+      "rect": [0.375, 10.7, 2.95, 12.1],
+      "z": [0, 3],
+      "front": "+x",
+      "material": "cabinet-wood",
+      "segments": [
+        {
+          "width": 1.4,
+          "type": "door-drawer"
+        }
+      ]
+    },
+    {
+      "id": "backsplash",
+      "rect": [0.375, 0.25, 0.45, 12.1],
+      "z": [3, 4.5],
+      "material": "tile-white"
+    },
+    {
+      "id": "upper-cabinets",
+      "kind": "upper-cabinets",
+      "rect": [0.375, 0.25, 1.45, 12.1],
+      "z": [4.5, 7.5],
+      "front": "+x",
+      "material": "cabinet-greige",
+      "segments": [
+        {
+          "width": 1.5,
+          "type": "doors"
+        },
+        {
+          "width": 2,
+          "type": "doors"
+        },
+        {
+          "width": 3,
+          "type": "doors"
+        },
+        {
+          "width": 1.55,
+          "type": "doors"
+        },
+        {
+          "width": 2.4,
+          "type": "microwave"
+        },
+        {
+          "width": 1.4,
+          "type": "doors"
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "kind": "fridge",
+      "rect": [0.45, 12.3, 3, 15],
+      "z": [0, 6],
+      "front": "+x",
+      "material": "steel"
+    },
+    {
+      "id": "fridge-cabinet",
+      "kind": "upper-cabinets",
+      "rect": [0.45, 12.3, 3, 15],
+      "z": [6, 7.5],
+      "front": "+x",
+      "material": "cabinet-greige",
+      "segments": [
+        {
+          "width": 2.7,
+          "type": "doors"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "kind": "tall-cabinet",
+      "rect": [0.375, 15.1, 2.95, 17],
+      "z": [0, 7.5],
+      "front": "+x",
+      "material": "cabinet-wood"
+    },
+    {
+      "id": "washer-dryer",
+      "kind": "washer-dryer",
+      "rect": [0.75, 18, 2.75, 20.1],
+      "z": [0, 5.5],
+      "front": "+x",
+      "material": "appliance-white"
+    },
+    {
+      "id": "mud-nook",
+      "kind": "mud-nook",
+      "rect": [7, 22.35, 8, 24.3],
+      "z": [0, 7],
+      "front": "-x",
+      "material": "built-in"
+    },
+    {
+      "id": "bath-shaft",
+      "rect": [17.95, 24.45, 19, 30.1],
+      "z": [0, 9],
+      "material": "warm-white"
+    },
+    {
+      "id": "tub",
+      "kind": "tub",
+      "rect": [15.2, 24.64, 17.95, 29.85],
+      "z": [0, 1.5],
+      "front": "-x",
+      "material": "porcelain",
+      "options": {
+        "surround": 7,
+        "tile": "tile-marble",
+        "faucetEnd": "left"
+      }
+    },
+    {
+      "id": "vanity",
+      "kind": "vanity",
+      "rect": [8.4, 28.2, 12, 29.85],
+      "z": [0, 2.85],
+      "front": "-y",
+      "material": "cabinet-wood",
+      "options": {
+        "top": "vanity-top"
+      }
+    },
+    {
+      "id": "toilet",
+      "kind": "toilet",
+      "rect": [12.85, 27.5, 14.35, 29.85],
+      "z": [0, 2.6],
+      "front": "-y",
+      "material": "porcelain",
+      "options": {
+        "towelBar": true
+      }
+    },
+    {
+      "id": "coat-closet-shelf",
+      "kind": "closet-shelf",
+      "rect": [0.375, 25.24, 1.55, 29.85],
+      "z": [5, 5.6],
+      "front": "+x",
+      "material": "wire-white",
+      "solid": false
+    },
+    {
+      "id": "bedroom-closet-doors",
+      "kind": "bypass-doors",
+      "rect": [12, 21.96, 17.8, 22.34],
+      "z": [0, 7],
+      "front": "-y",
+      "material": "door",
+      "solid": false,
+      "options": {
+        "open": "left"
+      }
+    },
+    {
+      "id": "bedroom-closet-system",
+      "kind": "closet-system",
+      "rect": [11.34, 22.34, 18.75, 24.26],
+      "z": [0, 7],
+      "front": "-y",
+      "material": "closet-white"
+    },
+    {
+      "id": "bedroom-shelves",
+      "kind": "shelf-niche",
+      "rect": [8.39, 22.17, 10.96, 23.06],
+      "z": [0, 9],
+      "front": "-y",
+      "material": "shelf-grey",
+      "options": {
+        "shelves": 5,
+        "header": 7
+      }
+    },
+    {
+      "id": "bath-shelves",
+      "kind": "shelf-niche",
+      "rect": [8.39, 23.44, 10.96, 24.43],
+      "z": [0, 9],
+      "front": "+y",
+      "material": "shelf-grey",
+      "options": {
+        "shelves": 5,
+        "header": 7
+      }
+    },
+    {
+      "id": "bath-hooks",
+      "kind": "hooks",
+      "rect": [11.6, 24.64, 12.9, 24.74],
+      "z": [5.3, 5.9],
+      "front": "+y",
+      "material": "hardware-black",
+      "solid": false,
+      "options": {
+        "count": 2
+      }
+    },
+    {
+      "id": "bedroom-fan",
+      "kind": "ceiling-fan",
+      "rect": [12.5, 16.4, 13.45, 17.3],
+      "z": [7.9, 9],
+      "material": "hardware-black",
+      "solid": false
+    },
+    {
+      "id": "living-blinds",
+      "kind": "blinds",
+      "rect": [3.05, 0.04, 8.75, 0.2],
+      "z": [3.3, 7.45],
+      "front": "+y",
+      "material": "blind-white",
+      "solid": false,
+      "options": {
+        "lowered": 0.5
+      }
+    },
+    {
+      "id": "light-hall-mouth",
+      "kind": "can-light",
+      "rect": [4.6, 10.4, 5.4, 11.200000000000001],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-hall-1",
+      "kind": "can-light",
+      "rect": [4.95, 14.75, 5.45, 15.25],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-hall-2",
+      "kind": "can-light",
+      "rect": [4.95, 18.75, 5.45, 19.25],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-hall-3",
+      "kind": "can-light",
+      "rect": [4.95, 22.75, 5.45, 23.25],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-hall-4",
+      "kind": "can-light",
+      "rect": [4.95, 26.75, 5.45, 27.25],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-living",
+      "kind": "can-light",
+      "rect": [10.75, 5.55, 11.25, 6.05],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "vanity-light",
+      "kind": "vanity-light",
+      "rect": [9.2, 29.45, 11.2, 29.85],
+      "z": [7.05, 7.45],
+      "front": "-y",
+      "material": "hardware-black",
+      "solid": false
+    },
+    {
+      "id": "can-laundry",
+      "kind": "can-light",
+      "rect": [1.45, 18.85, 1.95, 19.35],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-coat-closet",
+      "kind": "can-light",
+      "rect": [1.05, 27.35, 1.55, 27.85],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "can-bedroom-closet",
+      "kind": "can-light",
+      "rect": [14.75, 23.05, 15.25, 23.55],
+      "z": [8.96, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "vent-living",
+      "kind": "ceiling-vent",
+      "rect": [9, 1.2, 10.4, 1.7],
+      "z": [8.95, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "vent-bedroom",
+      "kind": "ceiling-vent",
+      "rect": [12.3, 12, 13.6, 12.5],
+      "z": [8.95, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "vent-bath",
+      "kind": "ceiling-vent",
+      "rect": [10, 26.3, 10.8, 27.1],
+      "z": [8.95, 9],
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-living-window",
+      "kind": "outlet",
+      "rect": [10.3, 0.25, 10.53, 0.28],
+      "z": [1.2, 1.58],
+      "front": "+y",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-living-1",
+      "kind": "outlet",
+      "rect": [9.9, 11.33, 10.13, 11.3625],
+      "z": [1.2, 1.58],
+      "front": "-y",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-living-2",
+      "kind": "outlet",
+      "rect": [16.5, 11.33, 16.73, 11.3625],
+      "z": [1.2, 1.58],
+      "front": "-y",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-splash-1",
+      "kind": "outlet",
+      "rect": [0.45, 2.6, 0.48, 2.83],
+      "z": [3.55, 3.93],
+      "front": "+x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-splash-2",
+      "kind": "outlet",
+      "rect": [0.45, 7.2, 0.48, 7.43],
+      "z": [3.55, 3.93],
+      "front": "+x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-splash-3",
+      "kind": "outlet",
+      "rect": [0.45, 11, 0.48, 11.23],
+      "z": [3.55, 3.93],
+      "front": "+x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-bedroom-1",
+      "kind": "outlet",
+      "rect": [18.72, 14, 18.75, 14.23],
+      "z": [1.2, 1.58],
+      "front": "-x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "outlet-bedroom-2",
+      "kind": "outlet",
+      "rect": [15, 11.7375, 15.23, 11.77],
+      "z": [1.2, 1.58],
+      "front": "+y",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "switch-entry",
+      "kind": "switch",
+      "rect": [6.55, 29.82, 6.78, 29.85],
+      "z": [3.8, 4.18],
+      "front": "-y",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "switch-bedroom",
+      "kind": "switch",
+      "rect": [7.1375, 18.05, 7.17, 18.28],
+      "z": [3.8, 4.18],
+      "front": "+x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "switch-bath",
+      "kind": "switch",
+      "rect": [8.3875, 28.1, 8.42, 28.33],
+      "z": [3.8, 4.18],
+      "front": "+x",
+      "material": "plate-white",
+      "solid": false
+    },
+    {
+      "id": "thermostat",
+      "kind": "thermostat",
+      "rect": [6.73, 15.6, 6.7625, 15.975],
+      "z": [4.7, 4.99],
+      "front": "-x",
+      "material": "plate-white",
+      "solid": false
+    }
+  ],
+  "materials": {
+    "warm-white": {
+      "color": "#f3f2ee",
+      "roughness": 0.9
+    },
+    "ceiling-white": {
+      "color": "#f4f2ee",
+      "roughness": 0.95
+    },
+    "oak-lvp": {
+      "color": "#dcbd96",
+      "roughness": 0.5,
+      "pattern": "wood-planks"
+    },
+    "cabinet-wood": {
+      "color": "#dcc4a2",
+      "roughness": 0.6
+    },
+    "cabinet-greige": {
+      "color": "#bdbcb2",
+      "roughness": 0.5
+    },
+    "quartz": {
+      "color": "#f2f0eb",
+      "roughness": 0.25
+    },
+    "tile-white": {
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "pattern": "subway-tile"
+    },
+    "steel": {
+      "color": "#c4c6c8",
+      "roughness": 0.3,
+      "metalness": 0.45
+    },
+    "glass-black": {
+      "color": "#141414",
+      "roughness": 0.1
+    },
+    "trim-white": {
+      "color": "#f6f4ef",
+      "roughness": 0.4
+    },
+    "door": {
+      "color": "#8f8a83",
+      "roughness": 0.45
+    },
+    "window-frame": {
+      "color": "#f3f3f0",
+      "roughness": 0.35
+    },
+    "hardware-black": {
+      "color": "#1c1c1c",
+      "roughness": 0.35,
+      "metalness": 0.6
+    },
+    "railing-black": {
+      "color": "#1e1e1e",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    "appliance-white": {
+      "color": "#e9e9e7",
+      "roughness": 0.4
+    },
+    "porcelain": {
+      "color": "#f7f7f5",
+      "roughness": 0.15
+    },
+    "vanity-top": {
+      "color": "#8e8e8b",
+      "roughness": 0.35
+    },
+    "porcelain-shade": {
+      "color": "#e3e1dc",
+      "roughness": 0.2
+    },
+    "toe-kick": {
+      "color": "#4a463f",
+      "roughness": 0.8
+    },
+    "steel-dark": {
+      "color": "#5a5d61",
+      "roughness": 0.35,
+      "metalness": 0.5
+    },
+    "chrome": {
+      "color": "#dfe2e4",
+      "roughness": 0.18,
+      "metalness": 0.9
+    },
+    "display": {
+      "color": "#13202a",
+      "roughness": 0.2,
+      "emissive": "#2f6fa0",
+      "emissiveIntensity": 0.35
+    },
+    "burner": {
+      "color": "#3b3b3d",
+      "roughness": 0.3
+    },
+    "mirror": {
+      "color": "#e3e9ec",
+      "roughness": 0.04,
+      "metalness": 1
+    },
+    "tile-marble": {
+      "color": "#f0efec",
+      "roughness": 0.2,
+      "pattern": "marble-tile"
+    },
+    "niche": {
+      "color": "#d6d4cf",
+      "roughness": 0.3
+    },
+    "lamp": {
+      "color": "#fbf6ea",
+      "roughness": 0.4,
+      "emissive": "#fff1d8",
+      "emissiveIntensity": 0.8
+    },
+    "wire-white": {
+      "color": "#f2f2ef",
+      "roughness": 0.5
+    },
+    "built-in": {
+      "color": "#d8d6d0",
+      "roughness": 0.55
+    },
+    "blind-white": {
+      "color": "#f6f5f1",
+      "roughness": 0.6
+    },
+    "plate-white": {
+      "color": "#f4f3ee",
+      "roughness": 0.45
+    },
+    "vent-dark": {
+      "color": "#3a3a3a",
+      "roughness": 0.7
+    },
+    "shelf-grey": {
+      "color": "#a6a29a",
+      "roughness": 0.5
+    },
+    "closet-white": {
+      "color": "#f1f0ec",
+      "roughness": 0.5
+    }
+  },
+  "spawn": {
+    "position": [5.5, 27.5],
+    "facing": 0
+  },
+  "surroundings": {
+    "wallId": "ext-n",
+    "floor": 4,
+    "storeys": 5,
+    "storeyHeight": 10.5
+  }
+}

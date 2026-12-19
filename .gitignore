@@ -1,0 +1,7 @@
+node_modules
+dist
+data/videos
+data/frames
+.env
+.env.local
+.env.*.local
