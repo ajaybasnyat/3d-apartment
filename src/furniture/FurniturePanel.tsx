@@ -41,6 +41,40 @@ function useImported() {
   return useSyncExternalStore(onImportedChange, getImported)
 }
 
+/**
+ * A size field in inches. While it's being edited it keeps its own text, so it can be cleared or
+ * half-typed; each valid number is applied straight away (the piece resizes as you type), and
+ * leaving it empty or invalid puts back the size it had before editing.
+ */
+function SizeInput({ value, min, onCommit }: { value: number; min: number; onCommit: (v: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const before = useRef(value)
+  const valid = (text: string) => text.trim() !== '' && Number.isFinite(Number(text)) && Number(text) > 0
+  return (
+    <input
+      type="number"
+      min={min}
+      max={240}
+      value={draft ?? value}
+      onFocus={(e) => {
+        before.current = value
+        setDraft(e.target.value)
+      }}
+      onChange={(e) => {
+        setDraft(e.target.value)
+        if (valid(e.target.value)) onCommit(Math.min(240, Number(e.target.value)))
+      }}
+      onBlur={(e) => {
+        if (!valid(e.target.value) && value !== before.current) onCommit(before.current)
+        setDraft(null)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') e.currentTarget.blur()
+      }}
+    />
+  )
+}
+
 /** The furniture side panel in the dollhouse view: the catalog, or the selected piece's settings. */
 export function FurniturePanel() {
   const { pieces, selected, placing } = useFurniture()
@@ -352,16 +386,12 @@ function Editor({ piece }: { piece: Piece }) {
         {dims.map((name, i) => (
           <label key={name} className="size">
             <span>{name}</span>
-            <input
-              type="number"
+            <SizeInput
               min={type.flat ? 12 : 4}
-              max={240}
               value={piece.size[i]}
-              onChange={(e) => {
-                const v = Number(e.target.value)
-                if (!Number.isFinite(v) || v <= 0) return
+              onCommit={(v) => {
                 const size = [...piece.size] as Piece['size']
-                size[i] = Math.min(240, v)
+                size[i] = v
                 updatePiece(piece.id, { size })
               }}
             />

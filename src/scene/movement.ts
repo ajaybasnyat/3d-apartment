@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { resolveCollisions, type Segment } from './collision'
+import { isTyping } from '../keyboard'
 
 export const BODY_RADIUS = 0.25
 const WALK_SPEED = 1.5 // m/s, a relaxed walk
@@ -27,7 +28,9 @@ export const player = {
 export function useHeldKeys() {
   const keys = useRef(new Set<string>())
   useEffect(() => {
-    const down = (e: KeyboardEvent) => keys.current.add(e.code)
+    const down = (e: KeyboardEvent) => {
+      if (!isTyping(e)) keys.current.add(e.code)
+    }
     const up = (e: KeyboardEvent) => keys.current.delete(e.code)
     const clear = () => keys.current.clear()
     window.addEventListener('keydown', down)

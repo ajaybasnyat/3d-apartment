@@ -523,30 +523,6 @@
       "solid": false
     },
     {
-      "id": "can-laundry",
-      "kind": "can-light",
-      "rect": [1.45, 18.85, 1.95, 19.35],
-      "z": [8.96, 9],
-      "material": "plate-white",
-      "solid": false
-    },
-    {
-      "id": "can-coat-closet",
-      "kind": "can-light",
-      "rect": [1.05, 27.35, 1.55, 27.85],
-      "z": [8.96, 9],
-      "material": "plate-white",
-      "solid": false
-    },
-    {
-      "id": "can-bedroom-closet",
-      "kind": "can-light",
-      "rect": [14.75, 23.05, 15.25, 23.55],
-      "z": [8.96, 9],
-      "material": "plate-white",
-      "solid": false
-    },
-    {
       "id": "vent-living",
       "kind": "ceiling-vent",
       "rect": [9, 1.2, 10.4, 1.7],

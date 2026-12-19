@@ -9,6 +9,7 @@ import { player } from './scene/movement'
 import { Viewer } from './scene/Viewer'
 import { FurniturePanel } from './furniture/FurniturePanel'
 import { getFurniture, removePiece, rotatePiece, selectPiece, cancelPlacing, rotatePlacing } from './furniture/store'
+import { isTyping } from './keyboard'
 
 const M_TO_FT = 1 / 0.3048
 const LOCK_TARGET_ID = 'walk-start'
@@ -106,21 +107,20 @@ export function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat) return
+      if (e.repeat || isTyping(e)) return // typing in the panel, not shortcuts
       if (e.code === 'Digit1' && mode !== 'walk') goOnFoot('walk')
       if (e.code === 'Digit2' && mode !== 'follow') goOnFoot('follow')
       if (e.code === 'Digit3' && mode !== 'dollhouse') showDollhouse()
       if (e.code === 'KeyT') nextTime()
       if (e.code === 'KeyL') setLighting({ lightsOn: !getLighting().lightsOn })
-      // Furniture editing (dollhouse), unless typing in the panel.
+      // Furniture editing (dollhouse).
       const sel = getFurniture().selected
-      const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement
-      if (mode === 'dollhouse' && getFurniture().placing && !typing) {
+      if (mode === 'dollhouse' && getFurniture().placing) {
         if (e.code === 'KeyR') rotatePlacing(e.shiftKey ? -45 : 45)
         if (e.code === 'Escape') cancelPlacing()
         return
       }
-      if (mode === 'dollhouse' && sel && !typing) {
+      if (mode === 'dollhouse' && sel) {
         if (e.code === 'KeyR') rotatePiece(sel, e.shiftKey ? -45 : 45)
         if (e.code === 'Delete' || e.code === 'Backspace') removePiece(sel)
         if (e.code === 'Escape') selectPiece(null)

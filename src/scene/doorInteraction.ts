@@ -5,6 +5,7 @@ import type { ResolvedModel } from '../model/types'
 import { buildColliders } from './collision'
 import { onDoorsChange } from './doors'
 import type { Walker } from './movement'
+import { isTyping } from '../keyboard'
 
 /** userData key on an interactive door leaf: the function that opens or closes it. */
 export const DOOR_TOGGLE = 'toggleDoor'
@@ -41,7 +42,7 @@ export function useDoorKeys(reach: number) {
       }
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === 'KeyE' && !e.repeat) use()
+      if (e.code === 'KeyE' && !e.repeat && !isTyping(e)) use()
     }
     const onDown = (e: MouseEvent) => {
       if (e.button === 0 && document.pointerLockElement) use()
