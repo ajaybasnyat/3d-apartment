@@ -38,8 +38,20 @@ export function pieceCenter(x: number, z: number, rot: number): Center {
   return { c: [x, z], ...axes(rot) }
 }
 
-/** How close (m) a side has to come before it snaps: about 6 inches. */
-export const SNAP_DISTANCE = 0.15
+/**
+ * How close a side has to come before it snaps. It's measured on screen (SNAP_PIXELS) so zooming in
+ * gives finer control, between SNAP_MIN and SNAP_DISTANCE (m): ½ inch to 3 inches.
+ */
+export const SNAP_DISTANCE = 0.075
+const SNAP_MIN = 0.0127
+const SNAP_PIXELS = 8
+/** A guard for sides that are well past a face (behind a wall), whatever the reach: about 6 inches. */
+const BEHIND = 0.15
+
+/** The snap reach (m) when one screen pixel covers `metersPerPixel` on the floor. */
+export function snapReach(metersPerPixel: number): number {
+  return Math.min(SNAP_DISTANCE, Math.max(SNAP_MIN, SNAP_PIXELS * metersPerPixel))
+}
 /** Sides line up with another piece's matching side only when the two are within this (m) of each other along it. */
 const ALIGN_REACH = 1.2
 /** Pieces centre on each other from up to this far apart (m): across a living room. */
@@ -127,6 +139,7 @@ export function snapPiece(
   d: number,
   faces: Face[],
   centers: Center[] = [],
+  reach = SNAP_DISTANCE,
 ): { x: number; z: number; guides: Guide[] } {
   const { u, v } = axes(rot)
   const c: V2 = [x, z]
@@ -149,14 +162,14 @@ export function snapPiece(
       const flush = facing < 0 // this side faces the obstacle: put it against it
       if (!flush && f.kind !== 'piece') continue // only furniture is lined up with
       const offset = s + side.h * facing // where this side's line is, measured from the face
-      if (Math.abs(offset) > SNAP_DISTANCE) continue
+      if (Math.abs(offset) > reach) continue
       // The side has to be beside the face (touching it) or near it (lining up).
       const lo = p - side.l
       const hi = p + side.l
       const apart = Math.max(0, lo - f.len, -hi)
       if (flush ? apart > 0 || hi - lo < 0.02 || Math.min(hi, f.len) - Math.max(lo, 0) < 0.04 : apart > ALIGN_REACH) continue
       // A flush side mustn't already be well past the face (behind a wall).
-      if (flush && s < side.h - SNAP_DISTANCE) continue
+      if (flush && s < side.h - BEHIND) continue
 
       const shift = -offset
       const cand: Candidate = {
@@ -183,7 +196,7 @@ export function snapPiece(
       const na: V2 = [-a[1], a[0]]
       if (Math.max(Math.abs(dot(na, u)), Math.abs(dot(na, v))) < PARALLEL) continue
       const offset = dot(rel, na)
-      if (Math.abs(offset) > SNAP_DISTANCE || Math.abs(dot(rel, a)) > CENTER_REACH) continue
+      if (Math.abs(offset) > reach || Math.abs(dot(rel, a)) > CENTER_REACH) continue
       const cand: Candidate = {
         shift: -offset,
         // Centring is a clearer intent than lining up an edge, less firm than touching.

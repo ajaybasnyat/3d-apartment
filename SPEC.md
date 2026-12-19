@@ -256,9 +256,10 @@ own and tested by the user before the next starts.
     panel, click to select, drag on the floor (1" snap), rotate 45°, restyle, duplicate, delete.
     Saved in localStorage. Pieces cast shadows and take the interior fill light.
   - [x] Step 2a: snapping (src/furniture/snap.ts) — while dragging, sides parallel to a wall face (doorways
-    excluded), a solid floor fixture or another piece snap flush within ~6", and line up with matching sides of
+    excluded), a solid floor fixture or another piece snap flush when close, and line up with matching sides of
     nearby furniture, and its centre snaps onto another piece's centre lines (up to 6 m apart — a sofa
     facing the TV console, a table on a rug); rugs only snap flush to walls and rugs. Blue guide lines; Alt to place freely.
+    "Close" is 8 screen pixels, between ½" and 3" on the floor, so zooming in allows fine adjustments.
   - [ ] Step 2b: show distances, warn about doors / walkways
   - [x] Library v2 (~120 styles): sofas 11, coffee tables 8, media consoles 7, new TV type (feet / pedestal / wall), rugs 10
     (windowpane, checkerboard, medallion), dining tables 8, chairs & stools 10 (counter stools with footrest, dining

@@ -5,7 +5,7 @@ import { Kit } from '../scene/fixtureModels'
 import { patchInterior } from '../scene/fillLight'
 import { furnitureStyle, furnitureType, getImported, IN, onImportedChange, standsOnSurface, type Finish, type FurnitureType } from './catalog'
 import type { ResolvedModel } from '../model/types'
-import { fixtureFaces, pieceCenter, rectFaces, snapPiece, wallFaces, type Center, type Face, type Guide } from './snap'
+import { fixtureFaces, pieceCenter, rectFaces, snapPiece, snapReach, wallFaces, type Center, type Face, type Guide } from './snap'
 import {
   addPiece,
   cancelPlacing,
@@ -65,6 +65,16 @@ const SHADOW_LAMPS = 4
 type FixedFaces = { walls: Face[]; fixtures: Face[] }
 
 /** What a piece of `type` snaps to when moved or placed: everything but itself (`exclude`). */
+/** How far apart snapping reaches at a spot on the floor, from how big a screen pixel is there. */
+function reachAt(camera: THREE.Camera, x: number, y: number, z: number, heightPx: number): number {
+  if (camera instanceof THREE.PerspectiveCamera) {
+    const dist = camera.position.distanceTo(new THREE.Vector3(x, y, z))
+    return snapReach((2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / Math.max(1, heightPx))
+  }
+  if (camera instanceof THREE.OrthographicCamera) return snapReach((camera.top - camera.bottom) / camera.zoom / Math.max(1, heightPx))
+  return snapReach(0)
+}
+
 function snapTargets(exclude: string | null, type: FurnitureType, pieces: Piece[], fixedFaces: FixedFaces) {
   const others = pieces.filter((q) => q.id !== exclude)
   // Rugs snap to walls and other rugs; everything else to walls, fixtures and other furniture.
@@ -218,7 +228,8 @@ export function Furniture({ editable, model }: { editable: boolean; model: Resol
         const raised = onPlane(top)
         if (raised && surface(raised[0], raised[1]) === top) at = raised
       }
-      const s = p.alt ? { x: inch(at[0]), z: inch(at[1]), guides: [] } : snapPiece(inch(at[0]), inch(at[1]), placing.rot, w, d, faces, centers)
+      const reach = reachAt(camera, at[0], top, at[1], r.height)
+      const s = p.alt ? { x: inch(at[0]), z: inch(at[1]), guides: [] } : snapPiece(inch(at[0]), inch(at[1]), placing.rot, w, d, faces, centers, reach)
       setGhost({ x: s.x, z: s.z, lift: surface(s.x, s.z) })
       setGuides(s.guides)
     }
@@ -368,11 +379,13 @@ function PieceMesh({
         onPointerMove: (e: ThreeEvent<PointerEvent>) => {
           if (!drag.current || !e.ray.intersectPlane(drag.current.plane, hit)) return
           e.stopPropagation()
-          // To the nearest inch, then flush against whatever is close (unless Alt is held).
+          // To the nearest inch, then flush against whatever is close (unless Alt is held); "close"
+          // shrinks as you zoom in, for fine adjustments.
           const inch = (v: number) => Math.round(v / IN) * IN
           const x = inch(hit.x + drag.current.dx)
           const z = inch(hit.z + drag.current.dz)
-          const snapped = e.nativeEvent.altKey ? { x, z, guides: [] } : snapPiece(x, z, piece.rot, w, d, drag.current.faces, drag.current.centers)
+          const reach = reachAt(e.camera, x, lift, z, (e.nativeEvent.target as HTMLElement).clientHeight || window.innerHeight)
+          const snapped = e.nativeEvent.altKey ? { x, z, guides: [] } : snapPiece(x, z, piece.rot, w, d, drag.current.faces, drag.current.centers, reach)
           onGuides(snapped.guides)
           updatePiece(piece.id, { x: snapped.x, z: snapped.z })
         },

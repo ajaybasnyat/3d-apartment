@@ -56,7 +56,8 @@ afternoon, evening, night), `L` lights on / off (also buttons in the panel).
   Floor and table lamps give real light; switch one with the button in its panel, or by looking at it and pressing
   `E` (or clicking) on foot. A table lamp stands on whatever table, nightstand, dresser or counter it's dragged onto.
   While dragging, a piece's sides snap flush to walls, counters and
-  other furniture, line up with neighbouring pieces and centre on other pieces up to ~20 ft away (blue guide lines; hold `Alt` to place freely); `R` / `Shift+R` rotate 45°, `Delete` removes, `Esc` deselects.
+  other furniture, line up with neighbouring pieces and centre on other pieces up to ~20 ft away (blue guide lines; hold `Alt` to place freely). Snapping only reaches a few inches, and less the more you zoom
+  in, so zoom in for fine adjustments; `R` / `Shift+R` rotate 45°, `Delete` removes, `Esc` deselects.
   The layout is saved in the browser (localStorage).
 - Importing furniture (dev server only): in the furniture panel, **Import from a screenshot or link** — paste a
   screenshot (Ctrl+V), drop or choose an image, or give a product link, plus optional notes (size, material). The dev
