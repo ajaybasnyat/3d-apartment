@@ -468,15 +468,26 @@ function vanity(k: Kit, w: number, d: number, h: number, f: ResolvedFixture, mat
 }
 
 function toilet(k: Kit, w: number, d: number, _h: number, mat: string, towelBar: boolean) {
-  // Elongated bowl on a pedestal, tank against the wall.
+  // One smooth elongated piece: a bowl that swells out of a narrow pedestal, joined at the back to
+  // a base under the tank; a closed lid on a slim seat; the tank resting on the back of the bowl.
   const back = -d / 2
-  k.shape(new THREE.CylinderGeometry(1, 1, 1, 20), mat, 0, 0.17, back + 0.42, [0.12, 0.34, 0.17])
-  k.shape(new THREE.CylinderGeometry(1, 0.85, 1, 24), mat, 0, 0.33, back + 0.43, [0.19, 0.12, 0.26])
-  k.shape(new THREE.TorusGeometry(1, 0.13, 8, 28).rotateX(Math.PI / 2), 'porcelain-shade', 0, 0.4, back + 0.43, [0.165, 1, 0.23])
-  k.shape(new THREE.CylinderGeometry(1, 1, 1, 24), mat, 0, 0.41, back + 0.43, [0.185, 0.025, 0.25]) // closed lid
-  k.box(-0.23, 0.23, 0.38, 0.76, back + 0.02, back + 0.21, mat) // tank
-  k.box(-0.24, 0.24, 0.76, 0.79, back + 0.01, back + 0.225, mat) // tank lid
-  k.box(-0.21, -0.15, 0.68, 0.695, back + 0.21, back + 0.235, 'chrome') // flush lever
+  const ELONGATE = 1.3 // the bowl is longer front to back than it is wide
+  const bz = back + 0.44 // bowl centre
+  // Bowl and pedestal: a lathe profile (radius, height) from the floor up, stretched front to back.
+  const profile: [number, number][] = [
+    [0.001, 0], [0.115, 0], [0.118, 0.025], [0.106, 0.11], [0.112, 0.19], [0.142, 0.26],
+    [0.172, 0.325], [0.184, 0.362], [0.183, 0.385], [0.001, 0.385],
+  ]
+  k.shape(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 32), mat, 0, 0, bz, [1, 1, ELONGATE])
+  // The base behind the pedestal, running back under the tank so bowl and tank read as one.
+  k.shape(new THREE.CylinderGeometry(1, 1, 1, 24), mat, 0, 0.19, back + 0.24, [0.105, 0.38, 0.17])
+  // Seat (a slim darker line under the lid) and the closed lid, both following the bowl's oval.
+  k.shape(new THREE.CylinderGeometry(1, 1, 1, 32), 'porcelain-shade', 0, 0.392, bz, [0.184, 0.014, 0.184 * ELONGATE])
+  k.shape(new THREE.CylinderGeometry(1, 1, 1, 32), mat, 0, 0.408, bz + 0.004, [0.188, 0.02, 0.188 * ELONGATE])
+  // Tank, sitting on the back of the bowl, with a lid that overhangs a little.
+  k.box(-0.22, 0.22, 0.385, 0.76, back + 0.02, back + 0.2, mat)
+  k.box(-0.232, 0.232, 0.76, 0.79, back + 0.01, back + 0.212, mat)
+  k.box(-0.18, -0.12, 0.69, 0.705, back + 0.2, back + 0.222, 'chrome') // flush lever
   if (towelBar) {
     const y = 1.35
     k.cyl(0.011, 0.6, 0, y, back + 0.07, HW, 'x', 10)
