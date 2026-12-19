@@ -11,6 +11,37 @@ npm run dev
 
 Then open http://localhost:5173.
 
+### First time on a Mac (no dev setup needed beforehand)
+
+You only need **Node.js** (version 20.19 or newer); everything else is installed by step 4.
+
+1. **Install Node.js.** Go to https://nodejs.org, download the **LTS** installer for macOS, and run it
+   (click through the defaults). If you already use Homebrew, `brew install node` works too.
+2. **Get the code.** On the GitHub page, click the green **Code** button → **Download ZIP**, then
+   double-click the ZIP in Downloads to unzip it. (If you use git: `git clone https://github.com/ajaybasnyat/3d-apartment.git`.)
+3. **Open Terminal** (press `Cmd + Space`, type *Terminal*, press Return). Type `cd ` (with a space after
+   it), drag the unzipped project folder onto the Terminal window, and press Return.
+4. **Install the project's packages** (once; takes a minute or two):
+   ```
+   npm install
+   ```
+5. **Start it:**
+   ```
+   npm run dev
+   ```
+   Then open http://localhost:5173 in Chrome or Safari.
+
+To stop it, click in the Terminal window and press `Ctrl + C`. Next time, repeat steps 3 and 5 only.
+
+Troubleshooting:
+- `command not found: npm` → quit Terminal completely (`Cmd + Q`) and open it again after installing Node.
+- `Port 5173 is in use` → it's already running in another Terminal window; use that one, or close it first.
+- A warning or error mentioning the Node version → install the current LTS from https://nodejs.org.
+- **With Claude Code:** open Terminal in the project folder, run `claude`, and ask it to *"set this up and run
+  it"*. It reads [CLAUDE.md](CLAUDE.md) and walks you through anything missing.
+- *Import from a screenshot or link* (in the furniture panel) also needs Claude Code installed and logged in;
+  everything else works without it.
+
 Controls: `1` walk, `2` follow (third person), `3` dollhouse, `T` next time of day (morning,
 afternoon, evening, night), `L` lights on / off (also buttons in the panel).
 
